@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parachoque Cultural — Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --amarelo:    #F5C800;
+    --rosa:       #E8005A;
+    --acafrao:    #FF4713;
+    --verde-esc:  #1A3D2B;
+    --verde-med:  #00A87E;
+    --marrom:     #4A3728;
+    --fundo-1:    #FFF0EC;
+    --fundo-2:    #FFE8E0;
+    --fundo-3:    #F0F7F4;
+    --borda-1:    #e8d5cf;
+    --borda-2:    #e0cbc4;
+    --borda-3:    #d4e8df;
+    --branco:     #FFFFFF;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f5f0eb;
+    color: var(--marrom);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--verde-esc);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 64px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(245,200,0,.12);
+    top: -200px; right: -200px;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(232,0,90,.15);
+    bottom: -100px; left: -100px;
+  }
+  .cover-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--amarelo);
+    opacity: .7;
+  }
+  .cover-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 72px;
+    font-weight: 800;
+    color: var(--amarelo);
+    line-height: .95;
+    max-width: 700px;
+  }
+  .cover-logo span { color: var(--rosa); }
+  .cover-sub {
+    font-size: 16px;
+    color: #9ecfb8;
+    max-width: 380px;
+    line-height: 1.6;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 48px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .cover-version {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(255,240,236,.35);
+  }
+  .cover-gradient-bar {
+    height: 4px;
+    width: 280px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--rosa), var(--acafrao), var(--amarelo));
+  }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 80px 48px;
+  }
+  .page + .page { padding-top: 0; }
+
+  /* ── SECTION HEADING ── */
+  .sec-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--rosa);
+    margin-bottom: 6px;
+  }
+  .sec-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--verde-esc);
+    margin-bottom: 8px;
+    line-height: 1.1;
+  }
+  .sec-desc {
+    font-size: 14px;
+    color: #7a6258;
+    margin-bottom: 40px;
+    max-width: 560px;
+    line-height: 1.65;
+  }
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--borda-1), transparent);
+    margin: 64px 0;
+  }
+
+  /* ── PALETA ── */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+  .swatch {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 0.5px solid rgba(0,0,0,.07);
+  }
+  .swatch-color {
+    height: 72px;
+  }
+  .swatch-info {
+    padding: 8px 10px 10px;
+    background: white;
+  }
+  .swatch-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--verde-esc);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .swatch-hex {
+    font-family: 'DM Sans', monospace;
+    font-size: 10px;
+    color: #9a8880;
+  }
+  .swatch-role {
+    font-size: 10px;
+    color: #b0a09a;
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  /* fundos */
+  .fundo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .fundo-swatch {
+    border-radius: 10px;
+    border: 0.5px solid rgba(0,0,0,.08);
+    padding: 20px 16px 16px;
+  }
+  .fundo-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--verde-esc);
+    margin-bottom: 2px;
+  }
+  .fundo-hex { font-size: 11px; color: #9a8880; margin-bottom: 4px; }
+  .fundo-role { font-size: 11px; color: #b0a09a; line-height: 1.4; }
+
+  /* ── TIPOGRAFIA ── */
+  .type-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 24px;
+    align-items: start;
+    padding: 20px 0;
+    border-bottom: 0.5px solid var(--borda-1);
+  }
+  .type-meta { padding-top: 4px; }
+  .type-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: #9a8880;
+    margin-bottom: 4px;
+  }
+  .type-spec {
+    font-size: 12px;
+    color: var(--marrom);
+    line-height: 1.7;
+  }
+
+  /* ── BOTÕES ── */
+  .btn-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 32px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 22px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .btn-primary   { background: var(--rosa);     color: var(--amarelo); }
+  .btn-secondary { background: var(--verde-esc); color: var(--amarelo); }
+  .btn-tertiary  { background: var(--amarelo);   color: var(--verde-esc); }
+  .btn-ghost     { background: var(--fundo-1);   color: var(--rosa);    border: 1.5px solid var(--rosa); }
+  .btn-hot       { background: var(--acafrao);   color: var(--fundo-1); }
+  .btn-outline   { background: transparent;      color: var(--verde-esc); border: 1.5px solid var(--verde-esc); }
+
+  .btn-spec-row {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    gap: 12px 24px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 0.5px solid var(--borda-1);
+    font-size: 12px;
+  }
+  .btn-spec-name { font-weight: 500; color: var(--verde-esc); }
+  .btn-spec-use  { color: #7a6258; }
+  .btn-spec-combo { color: #9a8880; font-family: monospace; font-size: 11px; }
+
+  /* ── BADGES ── */
+  .badge-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+  .badge {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+
+  /* ── CARDS ── */
+  .cards-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 32px; }
+  .card {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 0.5px solid rgba(0,0,0,.06);
+  }
+  .card-header {
+    height: 80px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+  }
+  .card-body { padding: 14px; }
+  .card-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--verde-esc);
+    margin-bottom: 3px;
+  }
+  .card-sub { font-size: 11px; color: #7a6258; }
+
+  /* ── NAVBAR ── */
+  .navbar-demo {
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    border: 0.5px solid rgba(0,0,0,.06);
+  }
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+  }
+  .navbar-brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .navbar-links { display: flex; gap: 20px; font-size: 13px; }
+
+  /* ── HERO ── */
+  .hero-demo {
+    border-radius: 16px;
+    padding: 48px 40px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-demo::after {
+    content: '';
+    position: absolute;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(245,200,0,.15);
+    right: -80px; top: -80px;
+    pointer-events: none;
+  }
+  .hero-chip {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 14px;
+    border-radius: 99px;
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+  .hero-sub {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+    max-width: 420px;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* ── DEPOIMENTO ── */
+  .testimonial {
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .testimonial-quote {
+    font-size: 52px;
+    line-height: .8;
+    margin-bottom: 12px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+  }
+  .testimonial-text {
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 20px;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600;
+  }
+  .author-name { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600; }
+  .author-sub  { font-size: 11px; opacity: .65; }
+
+  /* ── GRADIENT ── */
+  .gradient-bar {
+    height: 56px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, var(--verde-esc) 0%, var(--rosa) 45%, var(--amarelo) 100%);
+    margin-bottom: 8px;
+  }
+  .gradient-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #9a8880;
+    padding: 0 2px;
+  }
+
+  /* ── COMBO FUNDOS ── */
+  .fundos-combo {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .fundo-demo {
+    border-radius: 14px;
+    padding: 20px 16px;
+    border: 0.5px solid rgba(0,0,0,.07);
+  }
+  .fundo-demo-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .fundo-demo-body { font-size: 12px; line-height: 1.6; }
+  .fundo-demo-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-top: 12px;
+  }
+
+  /* ── FOOTER COVER ── */
+  .back-cover {
+    background: var(--verde-esc);
+    padding: 80px 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-top: 80px;
+  }
+  .back-cover-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: rgba(255,240,236,.4);
+  }
+  .back-cover-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--amarelo);
+    line-height: 1.1;
+  }
+  .back-cover-rule {
+    height: 1px;
+    background: rgba(255,240,236,.1);
+  }
+  .back-cover-colors {
+    display: flex;
+    gap: 10px;
+  }
+  .mini-swatch {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ COVER ══════════════ -->
+<div class="cover">
+  <div>
+    <p class="cover-tag">Design System · v1.0 · 2026</p>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:24px">
+    <div class="cover-logo">Para<span>choque</span><br>Cultural</div>
+    <p class="cover-sub">Guia visual para o rebranding do site — identidade cromática baseada nas cores da Índia.</p>
+  </div>
+  <div class="cover-meta">
+    <div class="cover-gradient-bar"></div>
+    <p class="cover-version">Uso restrito ao cliente · Parachoque Cultural</p>
+  </div>
+</div>
+
+<!-- ══════════════ PALETA ══════════════ -->
+<div class="page">
+
+  <p class="sec-num">01</p>
+  <h2 class="sec-title">Paleta de cores</h2>
+  <p class="sec-desc">Sete cores principais inspiradas na cultura indiana — açafrão, rosa Rajput, verde Kerala e amarelo tuk-tuk como pilares da identidade.</p>
+
+  <div class="palette-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F5C800"></div>
+      <div class="swatch-info">
+        <span class="swatch-name">Amarelo tuk-tuk</span>
+        <span class="swatch-hex">#F5C800</span>
+        <p class="swatch-role">DNA do logo. CTAs e destaques.</p>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#E8005A"></div>
+      <div class="swatch-info">
+        <span class="swatch-name">Rosa Rajput</span>
+        <span class="swatch-hex">#E8005A</span>
+        <p class="swatch-role">Cor de assinatura. Jaipur, a cidade rosa.</p>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#FF4713"></div>
+      <div class="swatch-info">
+        <span class="swatch-name">Açafrão bruto</span>
+        <span class="swatch-hex">#FF4713</span>
+        <p class="swatch-role">Badges, ícones, urgência.</p>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1A3D2B"></div>
+      <div class="swatch-info">
+        <span class="swatch-name">Verde Kerala</span>
+        <span class="swatch-hex">#1A3D2B</span>
+        <p class="swatch-role">Estrutural. Navbar, footer, títulos.</p>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#00A87E"></div>
+      <div class="swatch-info">
+        <span class="swatch-name">Verde esmeralda</span>
+        <span class="swatch-hex">#00A87E</span>
+        <p class="swatch-role">Links, tags, ícones confirmados.</p>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#4A3728"></div>
+      <div class="swatch-info">
+        <span class="swatch-name">Marrom masala</span>
+        <span class="swatch-hex">#4A3728</span>
+        <p class="swatch-role">Texto corrido. Subtítulos.</p>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#FFF0EC; border-bottom:0.5px solid #e8d5cf"></div>
+      <div class="swatch-info">
+        <span class="swatch-name">Rosa templo</span>
+        <span class="swatch-hex">#FFF0EC</span>
+        <p class="swatch-role">Fundo principal do site.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Syne',sans-serif; font-size:15px; font-weight:600; color:var(--verde-esc); margin-bottom:16px">Fundos — nem branco, nem bege</h3>
+  <div class="fundo-grid">
+    <div class="fundo-swatch" style="background:#FFF0EC; border-color:#e8d5cf">
+      <p class="fundo-name">Rosa Templo</p>
+      <p class="fundo-hex">#FFF0EC</p>
+      <p class="fundo-role">Fundo principal. Quente, sem amarelecer.</p>
+    </div>
+    <div class="fundo-swatch" style="background:#FFE8E0; border-color:#e0cbc4">
+      <p class="fundo-name">Pétala seca</p>
+      <p class="fundo-hex">#FFE8E0</p>
+      <p class="fundo-role">Cards e seções alternadas.</p>
+    </div>
+    <div class="fundo-swatch" style="background:#F0F7F4; border-color:#d4e8df">
+      <p class="fundo-name">Névoa verde</p>
+      <p class="fundo-hex">#F0F7F4</p>
+      <p class="fundo-role">Seções de blog e conteúdo editorial.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:40px">
+    <h3 style="font-family:'Syne',sans-serif; font-size:15px; font-weight:600; color:var(--verde-esc); margin-bottom:10px">Gradiente de identidade</h3>
+    <div class="gradient-bar"></div>
+    <div class="gradient-label">
+      <span>Verde Kerala #1A3D2B</span>
+      <span>Rosa Rajput #E8005A</span>
+      <span>Amarelo tuk-tuk #F5C800</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── TIPOGRAFIA ── -->
+  <p class="sec-num">02</p>
+  <h2 class="sec-title">Tipografia</h2>
+  <p class="sec-desc">Syne para títulos e headings — geométrica, bold, com caráter. DM Sans para texto corrido — legível, moderno e neutro.</p>
+
+  <div>
+    <div class="type-row">
+      <div class="type-meta">
+        <p class="type-label">Display / H1</p>
+        <p class="type-spec">Syne 800<br>48–72px / lh 0.95<br>Verde Kerala</p>
+      </div>
+      <div style="font-family:'Syne',sans-serif; font-size:52px; font-weight:800; color:var(--verde-esc); line-height:.95">Viagens necessárias</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <p class="type-label">Heading / H2</p>
+        <p class="type-spec">Syne 700<br>32–40px / lh 1.1<br>Verde Kerala</p>
+      </div>
+      <div style="font-family:'Syne',sans-serif; font-size:36px; font-weight:700; color:var(--verde-esc)">Próximos roteiros 2026</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <p class="type-label">Subheading / H3</p>
+        <p class="type-spec">Syne 600<br>20–24px / lh 1.3<br>Rosa Rajput</p>
+      </div>
+      <div style="font-family:'Syne',sans-serif; font-size:22px; font-weight:600; color:var(--rosa)">Rajastão Essencial · 15 dias</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <p class="type-label">Body / Texto</p>
+        <p class="type-spec">DM Sans 400<br>15–16px / lh 1.7<br>Marrom masala</p>
+      </div>
+      <div style="font-size:15px; color:var(--marrom); line-height:1.7; max-width:500px">Levamos grupos pequenos para viver uma experiência incrível, diferente das agências tradicionais. Conheça a Índia pelos olhos de quem é apaixonado pelo país.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta">
+        <p class="type-label">Label / Caption</p>
+        <p class="type-spec">DM Sans 500<br>11px / ls 0.1em<br>Uppercase</p>
+      </div>
+      <div style="font-size:11px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:#9a8880">Próxima turma · Outubro 2026</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── BOTÕES ── -->
+  <p class="sec-num">03</p>
+  <h2 class="sec-title">Botões</h2>
+  <p class="sec-desc">Seis variações hierárquicas — sem preto em nenhuma delas. Cada combinação tem um papel claro na interface.</p>
+
+  <div class="btn-grid">
+    <a class="btn btn-primary">Ver roteiros 2026</a>
+    <a class="btn btn-secondary">Quero ir para a Índia</a>
+    <a class="btn btn-tertiary">Saiba mais</a>
+    <a class="btn btn-ghost">Fale conosco</a>
+    <a class="btn btn-hot">Inscreva-se agora</a>
+    <a class="btn btn-outline">Depoimentos</a>
+  </div>
+
+  <div>
+    <div class="btn-spec-row" style="border-top:0.5px solid var(--borda-1)">
+      <a class="btn btn-primary" style="font-size:11px; padding:7px 14px">Primário</a>
+      <span class="btn-spec-use">CTA principal — reservar, ver roteiros</span>
+      <span class="btn-spec-combo">bg #E8005A · text #F5C800</span>
+    </div>
+    <div class="btn-spec-row">
+      <a class="btn btn-secondary" style="font-size:11px; padding:7px 14px">Secundário</a>
+      <span class="btn-spec-use">Ação principal alternativa</span>
+      <span class="btn-spec-combo">bg #1A3D2B · text #F5C800</span>
+    </div>
+    <div class="btn-spec-row">
+      <a class="btn btn-tertiary" style="font-size:11px; padding:7px 14px">Terciário</a>
+      <span class="btn-spec-use">Destaque invertido, promoções</span>
+      <span class="btn-spec-combo">bg #F5C800 · text #1A3D2B</span>
+    </div>
+    <div class="btn-spec-row">
+      <a class="btn btn-ghost" style="font-size:11px; padding:7px 14px">Ghost</a>
+      <span class="btn-spec-use">Ação secundária sobre fundo claro</span>
+      <span class="btn-spec-combo">bg #FFF0EC · border+text #E8005A</span>
+    </div>
+    <div class="btn-spec-row">
+      <a class="btn btn-hot" style="font-size:11px; padding:7px 14px">Urgência</a>
+      <span class="btn-spec-use">Vagas limitadas, inscrição</span>
+      <span class="btn-spec-combo">bg #FF4713 · text #FFF0EC</span>
+    </div>
+    <div class="btn-spec-row">
+      <a class="btn btn-outline" style="font-size:11px; padding:7px 14px">Outline</a>
+      <span class="btn-spec-use">Ação discreta sobre fundo claro</span>
+      <span class="btn-spec-combo">border+text #1A3D2B · bg transparent</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── BADGES ── -->
+  <p class="sec-num">04</p>
+  <h2 class="sec-title">Badges e tags</h2>
+  <p class="sec-desc">Para sinalizar status, categorias e destaques em cards e listagens.</p>
+
+  <div class="badge-grid">
+    <span class="badge" style="background:#F5C800; color:#1A3D2B">Vagas limitadas</span>
+    <span class="badge" style="background:#E8005A; color:#FFF0EC">Novo roteiro</span>
+    <span class="badge" style="background:#FF4713; color:#FFF0EC">Destaque</span>
+    <span class="badge" style="background:#1A3D2B; color:#F5C800">Exclusivo</span>
+    <span class="badge" style="background:#00A87E; color:#FFF0EC">Confirmado</span>
+    <span class="badge" style="background:#FFE8E0; color:#E8005A; border:1px solid #E8005A">Em breve</span>
+    <span class="badge" style="background:#F0F7F4; color:#1A3D2B; border:1px solid #00A87E">Grupo pequeno</span>
+    <span class="badge" style="background:#FFF0EC; color:#FF4713; border:1px solid #FF4713">Últimas vagas</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── CARDS ── -->
+  <p class="sec-num">05</p>
+  <h2 class="sec-title">Cards de roteiro</h2>
+  <p class="sec-desc">Três variações usando os fundos da paleta — cada uma com header na cor primária correspondente.</p>
+
+  <div class="cards-grid">
+    <div class="card" style="background:#FFF0EC; border-color:#e8d5cf">
+      <div class="card-header" style="background:#1A3D2B">✈</div>
+      <div class="card-body">
+        <span class="card-badge" style="background:#F5C800; color:#1A3D2B">15 dias</span>
+        <p class="card-title">Rajastão Essencial</p>
+        <p class="card-sub">Jaipur · Jodhpur · Udaipur</p>
+      </div>
+    </div>
+    <div class="card" style="background:#FFE8E0; border-color:#e0cbc4">
+      <div class="card-header" style="background:#E8005A">✈</div>
+      <div class="card-body">
+        <span class="card-badge" style="background:#E8005A; color:#FFF0EC">21 dias</span>
+        <p class="card-title">Sul Profundo</p>
+        <p class="card-sub">Kerala · Tamil Nadu · Goa</p>
+      </div>
+    </div>
+    <div class="card" style="background:#F0F7F4; border-color:#d4e8df">
+      <div class="card-header" style="background:#00A87E">✈</div>
+      <div class="card-body">
+        <span class="card-badge" style="background:#00A87E; color:#FFF0EC">18 dias</span>
+        <p class="card-title">Triângulo Dourado</p>
+        <p class="card-sub">Delhi · Agra · Jaipur</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── COMBINAÇÕES ── -->
+  <p class="sec-num">06</p>
+  <h2 class="sec-title">Combinações por seção</h2>
+  <p class="sec-desc">Como aplicar a paleta em cada tipo de seção do site.</p>
+
+  <!-- Navbar -->
+  <h3 style="font-family:'Syne',sans-serif; font-size:14px; font-weight:600; color:#9a8880; text-transform:uppercase; letter-spacing:.1em; margin-bottom:12px">Navbar</h3>
+  <div class="navbar-demo">
+    <div class="navbar" style="background:#1A3D2B">
+      <span class="navbar-brand" style="color:#F5C800">Parachoque Cultural</span>
+      <div class="navbar-links">
+        <span style="color:#FFF0EC; font-size:13px">Roteiros</span>
+        <span style="color:#FFF0EC; font-size:13px">Sobre</span>
+        <span style="color:#FFF0EC; font-size:13px">Blog</span>
+        <span class="btn btn-primary" style="padding:7px 16px; font-size:12px">Reservar</span>
+      </div>
+    </div>
+  </div>
+  <div class="navbar-demo">
+    <div class="navbar" style="background:#FFF0EC; border-bottom:0.5px solid #e8d5cf">
+      <span class="navbar-brand" style="color:#1A3D2B">Parachoque Cultural</span>
+      <div class="navbar-links">
+        <span style="color:#4A3728; font-size:13px">Roteiros</span>
+        <span style="color:#4A3728; font-size:13px">Sobre</span>
+        <span style="color:#4A3728; font-size:13px">Blog</span>
+        <span class="btn btn-primary" style="padding:7px 16px; font-size:12px">Reservar</span>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:11px; color:#9a8880; margin:8px 0 32px">Navbar escura para topo da home (sobre hero imersivo) · Navbar clara para scroll e páginas internas</p>
+
+  <!-- Hero -->
+  <h3 style="font-family:'Syne',sans-serif; font-size:14px; font-weight:600; color:#9a8880; text-transform:uppercase; letter-spacing:.1em; margin-bottom:12px">Hero — tema claro</h3>
+  <div class="hero-demo" style="background:#FFF0EC; border:0.5px solid #e8d5cf">
+    <span class="hero-chip" style="background:#FFE8E0; color:#E8005A; border:1px solid #E8005A">Próxima turma · Outubro 2026</span>
+    <h1 class="hero-title" style="color:#1A3D2B">Viagens necessárias<br><span style="color:#E8005A">para a Índia</span></h1>
+    <p class="hero-sub" style="color:#4A3728">Grupos pequenos, guias em português e imersão cultural completa em cada detalhe da viagem.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary">Ver roteiros 2026</a>
+      <a class="btn btn-outline">Saiba mais</a>
+    </div>
+  </div>
+  <p style="font-size:11px; color:#9a8880; margin:8px 0 32px">Fundo Rosa Templo · Título Verde Kerala · Acento Rosa Rajput</p>
+
+  <!-- Hero escuro -->
+  <h3 style="font-family:'Syne',sans-serif; font-size:14px; font-weight:600; color:#9a8880; text-transform:uppercase; letter-spacing:.1em; margin-bottom:12px">Hero — tema escuro</h3>
+  <div class="hero-demo" style="background:#1A3D2B">
+    <span class="hero-chip" style="background:rgba(245,200,0,.15); color:#F5C800; border:1px solid rgba(245,200,0,.3)">Próxima turma · Outubro 2026</span>
+    <h1 class="hero-title" style="color:#F5C800">Viagens necessárias<br><span style="color:#E8005A">para a Índia</span></h1>
+    <p class="hero-sub" style="color:#9ecfb8">Grupos pequenos, guias em português e imersão cultural completa em cada detalhe da viagem.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary">Ver roteiros 2026</a>
+      <a class="btn" style="background:transparent; color:#FFF0EC; border:1.5px solid rgba(255,240,236,.4)">Saiba mais</a>
+    </div>
+  </div>
+  <p style="font-size:11px; color:#9a8880; margin:8px 0 32px">Fundo Verde Kerala · Título Amarelo · Acento Rosa Rajput</p>
+
+  <!-- Depoimento -->
+  <h3 style="font-family:'Syne',sans-serif; font-size:14px; font-weight:600; color:#9a8880; text-transform:uppercase; letter-spacing:.1em; margin-bottom:12px">Depoimento</h3>
+  <div class="testimonial" style="background:#1A3D2B">
+    <div class="testimonial-quote" style="color:#F5C800">"</div>
+    <p class="testimonial-text" style="color:#FFF0EC">A viagem mudou completamente minha relação com o mundo. Cada detalhe foi pensado para que a gente vivesse a Índia de verdade, longe do turismo convencional.</p>
+    <div class="testimonial-author">
+      <div class="avatar" style="background:#E8005A; color:#FFF0EC">AM</div>
+      <div>
+        <p class="author-name" style="color:#F5C800">Ana Mello</p>
+        <p class="author-sub" style="color:#9ecfb8">Grupo Rajastão 2024</p>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:11px; color:#9a8880; margin:8px 0 32px">Verde Kerala · aspas Amarelo · avatar Rosa Rajput</p>
+
+  <!-- Fundos alternados -->
+  <h3 style="font-family:'Syne',sans-serif; font-size:14px; font-weight:600; color:#9a8880; text-transform:uppercase; letter-spacing:.1em; margin-bottom:12px">Seções com fundos alternados</h3>
+  <div class="fundos-combo">
+    <div class="fundo-demo" style="background:#FFF0EC; border-color:#e8d5cf">
+      <p class="fundo-demo-title" style="color:#1A3D2B">Sobre a viagem</p>
+      <p class="fundo-demo-body" style="color:#4A3728">Texto corrido sobre o roteiro, o que está incluído e o que esperar da experiência.</p>
+      <span class="fundo-demo-tag" style="background:#1A3D2B; color:#F5C800">Incluído</span>
+    </div>
+    <div class="fundo-demo" style="background:#FFE8E0; border-color:#e0cbc4">
+      <p class="fundo-demo-title" style="color:#E8005A">Por que viajar conosco</p>
+      <p class="fundo-demo-body" style="color:#4A3728">Diferenciais da agência, grupos pequenos e guias especializados em português.</p>
+      <span class="fundo-demo-tag" style="background:#E8005A; color:#FFF0EC">Exclusivo</span>
+    </div>
+    <div class="fundo-demo" style="background:#F0F7F4; border-color:#d4e8df">
+      <p class="fundo-demo-title" style="color:#1A3D2B">Do nosso blog</p>
+      <p class="fundo-demo-body" style="color:#4A3728">Artigos, dicas e relatos de viagem escritos por quem já foi e quer compartilhar.</p>
+      <span class="fundo-demo-tag" style="background:#00A87E; color:#FFF0EC">Novo post</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════ BACK COVER ══════════════ -->
+<div class="back-cover">
+  <p class="back-cover-label">Parachoque Cultural · Design System v1.0</p>
+  <h2 class="back-cover-title">Viagens necessárias<br>para a Índia.</h2>
+  <div class="back-cover-rule"></div>
+  <div class="back-cover-colors">
+    <div class="mini-swatch" style="background:#F5C800"></div>
+    <div class="mini-swatch" style="background:#E8005A"></div>
+    <div class="mini-swatch" style="background:#FF4713"></div>
+    <div class="mini-swatch" style="background:#1A3D2B"></div>
+    <div class="mini-swatch" style="background:#00A87E"></div>
+    <div class="mini-swatch" style="background:#4A3728"></div>
+    <div class="mini-swatch" style="background:#FFF0EC; border:0.5px solid rgba(255,255,255,.2)"></div>
+  </div>
+  <p style="font-size:11px; color:rgba(255,240,236,.3); letter-spacing:.05em">2026 · Uso restrito ao cliente</p>
+</div>
+
+</body>
+</html>
